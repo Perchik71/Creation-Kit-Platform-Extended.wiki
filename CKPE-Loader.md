@@ -1,3 +1,5 @@
+[<< Back](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki)
+
 **CK** has difficulty working together **ENB**, for exclude it, use **ckpe_loader.exe**, is console app for 15 seconds renames **d3d12.dll**, **d3d11.dll**, **d3d10.dll**, **d3d9.dll**, **d3dcompiler_46e.dll**, **dxgi.dll**, **dinput8.dll** libraries, that harm the work of CK this time is enough to load the CK itself, all renames files will be restored name after this time.  
 
 Supports redirection of the command line intended for **CK**.
