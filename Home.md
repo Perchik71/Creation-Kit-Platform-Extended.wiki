@@ -31,6 +31,74 @@ The important thing that CKPE adds and fixes:
 :white_check_mark: Filtering mods in the Data dialog  
 :white_check_mark: Many other fixes are also from the author of [@Nukem9](https://github.com/Nukem9)  
 
+<table>
+  <caption>
+    At the moment, the platform supports <b>CK</b> version:
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Version</th>
+      <th scope="col">State</th>
+      <th scope="col">Version</th>
+      <th scope="col">State</th>
+      <th scope="col">Version</th>
+      <th scope="col">State</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" colspan="2">Skyrim SE</th>
+      <th scope="row" colspan="2">Fallout 4</th>
+      <th scope="row" colspan="2">Starfield</th>
+    </tr>
+    <tr>
+      <td>1.5.3.0</td>
+      <td>Active</td>
+      <td>1.10.162.0</td>
+      <td>Active</td>
+      <td>1.13.61.0</td>
+      <td>Deprecated</td>
+    </tr>
+    <tr>
+      <td>1.5.73.0</td>
+      <td>Active</td>
+      <td>1.10.943.1</td>
+      <td>Deprecated</td>
+      <td>1.14.70.0</td>
+      <td>Active</td>
+    </tr>
+    <tr>
+      <td>1.6.438.0</td>
+      <td>Active</td>
+      <td>1.10.982.3</td>
+      <td>Active</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>1.6.1130.0</td>
+      <td>Active</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="2">Status platform</th>
+      <th scope="row" colspan="2">Status platform</th>
+      <th scope="row" colspan="2">Status platform</th>
+    </tr>
+    <tr>
+      <th scope="row" colspan="2">Stable</th>
+      <th scope="row" colspan="2">Stable</th>
+      <th scope="row" colspan="2">Stable</th>
+    </tr>
+  </tfoot>
+</table>
+Marked as <b>deprecated</b>, means that there will be nothing new for these versions, older versions, as an option, are more stable. Attention detailed information is relevant for the current commit.
+
 # Support
 For questions, consider using [Nexus Mods](https://www.nexusmods.com/) mod pages, or [Reddit](https://www.reddit.com/), or [Collective Modding Discord Server](https://discord.gg/pF9U5FmD6w) in the -mod-creations-talk channel.  
 For bug reports and feature requests, please use **GitHub** [issues](https://github.com/Perchik71/Creation-Kit-Platform-Extended/issues) for this project.
