@@ -97,7 +97,7 @@ The important thing that CKPE adds and fixes:
     </tr>
   </tfoot>
 </table>
-Marked as <b>deprecated</b>, means that there will be nothing new for these versions, and unstable.
+Marked as <b>deprecated</b>, means that there will be nothing new for these versions, is not recommended to use these versions, they may not be stable.
 
 # Support
 For questions, consider using [Nexus Mods](https://www.nexusmods.com/) mod pages, or [Reddit](https://www.reddit.com/), or [Collective Modding Discord Server](https://discord.gg/pF9U5FmD6w) in the -mod-creations-talk channel.  
