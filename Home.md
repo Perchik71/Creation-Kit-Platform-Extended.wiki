@@ -11,8 +11,8 @@
 
 **CKPE** a shared source powerful platform makes numerous fixes and improvements to the Creation Kit editor from **Bethesda**, includes editor support for games such as **Skyrim Special Edition**, **Fallout 4**, **Starfield**, is a successor to the [SSE CKFixes](https://github.com/Nukem9/skyrimse-test), [SSE CKFixes Update](https://github.com/Perchik71/SkyrimSETest), [FO4 CKFixes](https://github.com/Perchik71/Fallout4Test) projects, also [Unicode patch for SSE CK 1.5.73](https://github.com/Perchik71/usse_test) which started it all for the author of **perchik71**.  
 
-[CKPE Loader](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Loader) page
-[CKPE Plugins](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Plugin) page
+[CKPE Loader](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Loader) page  
+[CKPE Plugins](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Plugin) page  
 
 # Support
 For questions, consider using [Nexus Mods](https://www.nexusmods.com/) mod pages, or [Reddit](https://www.reddit.com/), or [Collective Modding Discord Server](https://discord.gg/pF9U5FmD6w) in the -mod-creations-talk channel.  
