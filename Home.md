@@ -14,6 +14,19 @@
 [CKPE Loader](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Loader) page  
 [CKPE Plugins](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Plugin) page  
 
+# Brief
+The important thing that CKPE adds and fixes:  
+:white_check_mark: Fast file loading  
+:white_check_mark: Interception of warning messages in the log  
+:white_check_mark: Unicode support  
+:white_check_mark: Multiple UI Fix and etc  
+:white_check_mark: Dark theme  
+:white_check_mark: Create master files and open them as plugins  
+:white_check_mark: Opening plugins as master files if they are in dependencies  
+:white_check_mark: Filtering by active forms and cell  
+:white_check_mark: Filtering mods in the Data dialog  
+:white_check_mark: Many other fixes are also from the author of [@Nukem9](https://github.com/Nukem9)  
+
 # Support
 For questions, consider using [Nexus Mods](https://www.nexusmods.com/) mod pages, or [Reddit](https://www.reddit.com/), or [Collective Modding Discord Server](https://discord.gg/pF9U5FmD6w) in the -mod-creations-talk channel.  
 For bug reports and feature requests, please use **GitHub** [issues](https://github.com/Perchik71/Creation-Kit-Platform-Extended/issues) for this project.
