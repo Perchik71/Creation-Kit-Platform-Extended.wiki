@@ -13,6 +13,7 @@
 
 [CKPE Loader](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Loader) page  
 [CKPE Plugins](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Plugin) page  
+[CKPE FAQ](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-FAQ) page  
 
 # Brief
 <p align="left">
