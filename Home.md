@@ -14,3 +14,6 @@ This project welcomes contributions and suggestions. Contributions require you t
 Thanks to [Nukem9](https://github.com/Nukem9) for [SSE CKFixes](https://github.com/Nukem9/skyrimse-test) many of his developments and found signatures are used in this project.  
 Thanks to [adzm](https://github.com/adzm) for [custom menu](https://github.com/adzm/win32-custom-menubar-aero-theme) what I have long wanted to do myself.  
 Thanks to [yak3d](https://github.com/yak3d) for contribution and development of workflow.  
+
+# License
+All content and source code for this project are subject to the terms of the [GPLv3 License](https://opensource.org/license/gpl-3-0), exclude [MyFirstPlugin](https://github.com/Perchik71/Creation-Kit-Platform-Extended/tree/master/Plug-ins/MyFirstPlugin) of the [MIT License](http://opensource.org/licenses/MIT).
