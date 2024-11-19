@@ -1,1 +1,0 @@
-All content and source code for this project are subject to the terms of the [GPLv3 License](https://opensource.org/license/gpl-3-0), exclude [MyFirstPlugin](https://github.com/Perchik71/Creation-Kit-Platform-Extended/tree/master/Plug-ins/MyFirstPlugin) of the [MIT License](http://opensource.org/licenses/MIT).
