@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="https://github.com/Perchik71/Creation-Kit-Platform-Extended/blob/master/Resources/logo.png" alt="Creation Kit Platform Extended" border="0" width="300px">
+</p>  
+
+[![MSBuild](https://github.com/Perchik71/Creation-Kit-Platform-Extended/actions/workflows/msbuild.yml/badge.svg?branch=master)](https://github.com/Perchik71/Creation-Kit-Platform-Extended/actions/workflows/msbuild.yml) 
+![GitHub top language](https://img.shields.io/github/languages/top/perchik71/Creation-Kit-Platform-Extended) 
+![GitHub last commit (branch)](https://img.shields.io/github/last-commit/perchik71/Creation-Kit-Platform-Extended/master) 
+![GitHub License](https://img.shields.io/github/license/perchik71/Creation-Kit-Platform-Extended) 
+![GitHub repo size](https://img.shields.io/github/repo-size/perchik71/Creation-Kit-Platform-Extended?color=rgb(170%2C40%2C80)) 
+![GitHub Downloads (all assets, latest release)](https://img.shields.io/github/downloads/perchik71/Creation-Kit-Platform-Extended/latest/total?color=rgb(00%2C150%2C100))  
+
 **CKPE** a shared source powerful platform makes numerous fixes and improvements to the Creation Kit editor from **Bethesda**, includes editor support for games such as **Skyrim Special Edition**, **Fallout 4**, **Starfield**, is a successor to the [SSE CKFixes](https://github.com/Nukem9/skyrimse-test), [SSE CKFixes Update](https://github.com/Perchik71/SkyrimSETest), [FO4 CKFixes](https://github.com/Perchik71/Fallout4Test) projects, also [Unicode patch for SSE CK 1.5.73](https://github.com/Perchik71/usse_test) which started it all for the author of **perchik71**.  
 
 # Support
