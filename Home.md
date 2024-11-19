@@ -15,6 +15,10 @@
 [CKPE Plugins](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Plugin) page  
 
 # Brief
+<p align="left">
+<img src="https://github.com/Perchik71/Creation-Kit-Platform-Extended/blob/master/Resources/ckpe_ai.png" alt="Creation Kit Platform Extended" border="0" align="left" height=260>
+</p>  
+
 The important thing that CKPE adds and fixes:  
 :white_check_mark: Fast file loading  
 :white_check_mark: Interception of warning messages in the log  
