@@ -55,5 +55,12 @@ Steam ID: for **SSE CK** `1946180`, for **SF CK** `2722710`.
 **P.** CK launch error. Can't find an entry point, some function in the `Steam API`.  
 **S.** You have the CK version for the wrong version of the game. Visit [CKPE Loader](https://github.com/Perchik71/Creation-Kit-Platform-Extended/wiki/CKPE-Loader) for patching CK.  
 
+***
+**P.** `SSE CK`: Preview Window is flickering or not updating, how can I fix it?  
+**S.** Turn on the dark mode, only in this mode it is fixed.  
+**W.** Turning on the mode turns on the global hook and intercept all windows of the process, rendering belongs entirely to **CKPE**, where it forcibly prohibits Windows from updating.  
 
+***
+**P.** The long loading of the cell seems to be eternal, how can I fix it? (Read it from [reddit](https://www.reddit.com/r/skyrimmods/comments/1datduv/creation_kit_platform_extended_for_skyrim/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button)).  
+**S.** This happens only in version CK 1.6.438. Use the `1.5` version or the newer `1.6`.  
 
