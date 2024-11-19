@@ -99,6 +99,24 @@ The important thing that CKPE adds and fixes:
 </table>
 Marked as <b>deprecated</b>, means that there will be nothing new for these versions, is not recommended to use these versions, they may not be stable.
 
+# Settings
+For hide errors, create a file *`CreationKitPlatformExtendedMessagesBlacklist.txt`*.  
+**IMPORTANT**: Errors should be copied from the mod's Log window and one error is one line. The file must be in **ANSI** encoding.  
+
+*`CreationKitPlatformExtended.ini`* is main file with the settings, be sure to read.  
+
+For experienced users, you can exclude patches from the installation, create a file *`CreationKitPlatformExtendedFilter.txt`*.  
+Each new line of patch name, name of patches can be viewed in your log file *`CreationKitPlatformExtended.log`* or *`CreationKitPlatformExtended<Num>.log`*.  
+> [!IMPORTANT] 
+> You can get CTD if you exclude an important patch, there are also patches dependent on other patches, **CKPE** will not allow them to be installed.
+
+# Unicode
+**`ONLY SURROGATE`**: Support for English and native languages without special characters.
+For understanding, the application uses the ancient **`ANSI`** type string representation. The idea is to feed the text already in your native encoding. When loading `.esp`, `.esl`, `.esm` files all strings are translated from **`UTF-8`** to **`WinCP`**, and when saved back. **`WinCP`** is the current encoding in your operating system.  
+
+> [!IMPORTANT] 
+> In **`Win10`** or newer, in the language settings, there is now an option to work with **`UTF-8`**, you need to turn it off otherwise there will be only **`?`**.
+
 # Support
 For questions, consider using [Nexus Mods](https://www.nexusmods.com/) mod pages, or [Reddit](https://www.reddit.com/), or [Collective Modding Discord Server](https://discord.gg/pF9U5FmD6w) in the -mod-creations-talk channel.  
 For bug reports and feature requests, please use **GitHub** [issues](https://github.com/Perchik71/Creation-Kit-Platform-Extended/issues) for this project.
