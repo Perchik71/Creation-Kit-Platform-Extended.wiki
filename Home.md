@@ -54,7 +54,7 @@ The important thing that CKPE adds and fixes:
     </tr>
     <tr>
       <td>1.5.3.0</td>
-      <td>Active</td>
+      <td>Deprecated</td>
       <td>1.10.162.0</td>
       <td>Active</td>
       <td>1.13.61.0</td>
@@ -70,7 +70,7 @@ The important thing that CKPE adds and fixes:
     </tr>
     <tr>
       <td>1.6.438.0</td>
-      <td>Active</td>
+      <td>Deprecated</td>
       <td>1.10.982.3</td>
       <td>Active</td>
       <td>1.14.74.0</td>
