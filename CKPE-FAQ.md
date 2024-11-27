@@ -61,6 +61,11 @@ Steam ID: for **SSE CK** `1946180`, for **SF CK** `2722710`.
 **W.** Turning on the mode turns on the global hook and intercept all windows of the process, rendering belongs entirely to **CKPE**, where it forcibly prohibits Windows from updating.  
 
 ***
+**P.** `SSE CK`: Archives are not loaded.  
+**S.** `bAutoloadTESFileArchives`should force this ini setting to `0` with **CKPE's** own archive loader, with it set to `1`, **BSA's** do not load at all.  
+**W.** Maybe conflict with **CKPE**.  
+
+***
 **P.** The long loading of the cell seems to be eternal, how can I fix it? (Read it from [reddit](https://www.reddit.com/r/skyrimmods/comments/1datduv/creation_kit_platform_extended_for_skyrim/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button)).  
 **S.** This happens only in version CK 1.6.438. Use the `1.5` version or the newer `1.6`.  
 
