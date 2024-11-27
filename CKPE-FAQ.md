@@ -62,7 +62,11 @@ Steam ID: for **SSE CK** `1946180`, for **SF CK** `2722710`.
 
 ***
 **P.** `SSE CK`: Archives are not loaded.  
-**S.** `bAutoloadTESFileArchives`should force this ini setting to `0` with **CKPE's** own archive loader, with it set to `1`, **BSA's** do not load at all.  
+**S.** 
+> `bAutoloadTESFileArchives`should force this ini setting to `0` with **CKPE's** own archive loader, with it set to `1`, **BSA's** do not load at all.  
+
+— [robertgk2017](https://github.com/robertgk2017)  
+  
 **W.** Maybe conflict with **CKPE**.  
 
 ***
