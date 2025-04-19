@@ -3,6 +3,10 @@
 > [!NOTE] 
 > You should understand that the **Plugin API** may become obsolete with each new version (unrelated to the build version). Also, with the advent of the new version of **CK**, it requires its indication in the lists, if you notice that the **Plugin API** is not relevant, write it in the [issues](https://github.com/Perchik71/Creation-Kit-Platform-Extended/issues) page.
 
+> [!NOTE]
+> All plugins must be in the folder: *`<GAMEDIR>\CKPEPlugins\`*.
+> Your debug log is there too.
+
 **CKPE** supports plugins. You can create your own project in **C/C++**, but it is best to study or use a ready-made project [MyFirstPlugin](https://github.com/Perchik71/Creation-Kit-Platform-Extended/tree/master/Plug-ins/MyFirstPlugin).  
 When creating your project, you must include the [VoltekLib.MemoryManager](https://github.com/Perchik71/Creation-Kit-Platform-Extended/blob/master/Plug-ins/MyFirstPlugin/CKPE/Lib/VoltekLib.MemoryManager.lib) library, since the manager is used everywhere in the **CKPE API**. You can also use the assets of [MyFirstPlugin](https://github.com/Perchik71/Creation-Kit-Platform-Extended/tree/master/Plug-ins/MyFirstPlugin) project, some platform classes are passed with their interfaces without implementation, so that they can be used inside the plugin, while you will not necessarily need to open the code to the public. But you cannot use **CKPE** assets, in which case you must disclose the code and indicate authorship. And also you can't re-license, only **GPLv3**.
 
