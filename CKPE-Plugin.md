@@ -324,38 +324,118 @@ virtual void Log(DebugLogMessageLevel level, const char* fmt, ...);
 virtual void Log(DebugLogMessageLevel level, const wchar_t* fmt, ...);
 ```
 ## Engine
+### GetModuleBase()
+``` cpp
 virtual uintptr_t GetModuleBase() const;
+```
+### GetModuleSize()
+``` cpp
 virtual uint64_t GetModuleSize() const;
+```
+### GetEditorVersion()
+``` cpp
 virtual EDITOR_EXECUTABLE_TYPE GetEditorVersion() const;
+```
+### HasAVX2()
+``` cpp
 virtual bool HasAVX2() const;
+```
+### HasSSE41()
+``` cpp
 virtual bool HasSSE41() const;
+```
+### HasCommandRun()
+``` cpp
 virtual bool HasCommandRun() const;
-// Indexes: SECTION_TEXT, SECTION_DATA_READONLY, SECTION_DATA
+```
+### GetSection()
+``` cpp
 virtual Section GetSection(uint32_t nIndex) const;
+```
+### GetSystemVersion()
+``` cpp
 virtual OsVersion GetSystemVersion() const;
+```
+### HasPatch()
+``` cpp
 virtual bool HasPatch(const char* lpstrName) const;
+```
+### HasPlugin()
+``` cpp
 virtual bool HasPlugin(const char* lpstrName) const;
+```
+### HasHyperThreads()
+``` cpp
 virtual bool HasHyperThreads() const noexcept;
+```
+### GetTotalThreadsProcessor()
+``` cpp
 virtual unsigned char GetTotalThreadsProcessor() const noexcept;
+```
+### GetTotalLogicalCores()
+``` cpp
 virtual unsigned char GetTotalLogicalCores() const noexcept;
+```
+### GetTotalPhysicalCores()
+``` cpp
 virtual unsigned char GetTotalPhysicalCores() const noexcept;
+```
 ## DialogManager
+### HasDialog()
+``` cpp
 virtual bool HasDialog(const LONG_PTR uid) const;
+```
+### AddDialog()
+``` cpp
 virtual bool AddDialog(const String& json_file, const ULONG_PTR uid);
+```
+### AddDialogByCode()
+``` cpp
 virtual bool AddDialogByCode(const String& json_code, const ULONG_PTR uid);
+```
+### GetDialog()
+``` cpp
 virtual void* GetDialog(const ULONG_PTR uid);
+```
+### Empty()
+``` cpp
 virtual bool Empty() const;
-
+```
+### LoadFromFilePackage()
+``` cpp
 virtual void LoadFromFilePackage(const char* fname);
+```
+### PackToFilePackage()
+``` cpp
 virtual void PackToFilePackage(const char* fname, const char* dir);
+```
 ## DynamicCast
-virtual bool Dump(const char* FileName) const;
-virtual void* Cast(const void* InPtr, long VfDelta,
-	const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
-virtual void* CastNoCache(const void* InPtr, long VfDelta,
-	const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
+### Has()
+``` cpp
+virtual bool Has(const char* FileName) const;
+```
+### Cast()
+``` cpp
+virtual void* Cast(const void* InPtr, long VfDelta, const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
+```
+### CastNoCache()
+``` cpp
+virtual void* CastNoCache(const void* InPtr, long VfDelta, const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
+```
 ## RegistratorWindow
+### Has()
+``` cpp
 virtual bool Has(HWND hWnd) const;
+```
+### HasMajor()
+``` cpp
 virtual bool HasMajor(HWND hWnd) const;	
+```
+### Get()
+``` cpp
 virtual HWND Get(uint32_t Id) const;
+```
+### GetMajor()
+``` cpp
 virtual HWND GetMajor(const char* sName) const;
+```
