@@ -190,3 +190,16 @@ bool __stdcall CKPEPlugin_Shutdown(void* lpData)
     return false;
 }
 ```
+
+## CKPEPlugin_Main()
+The function, which is declared separately and called via `CKPEPlugin_Init()`, is an internal solution for the plugin, you are free to write as you like.  
+It is in it that you can write everything you need.
+``` cpp
+bool __stdcall CKPEPlugin_Main(CKPEPlugin_StructData* Data)
+{
+    // nope
+    return true;
+}
+```
+
+## CKPE Interfaces
