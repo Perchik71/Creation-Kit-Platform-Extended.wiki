@@ -36,7 +36,7 @@ static const char szPluginVersion[] = "0.1";
 static char szPluginDllFileName[MAX_PATH];
 ```
 
-You can get the path to yours .dll is in the most main function, however, you cannot use the CKPE interfaces at this stage, as you have not received them yet.
+You can get the path to yours .dll is in the most main function, however, you cannot use the **CKPE** interfaces at this stage, as you have not received them yet.
 ``` cpp
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {
@@ -89,25 +89,94 @@ bool __stdcall CKPEPlugin_GetName(char* szBuffer, uint32_t u32Size)
 }
 ```
 
-## CKPEPlugin_HasCanRuntimeDisabled()
-At the moment, the platform is not supported, it is left for the future if a user interface is implemented for this.  
-This may not be implemented at all, as it requires restoring modified sections of the code to the original ones, which is not always possible to safely perform.
+## CKPEPlugin_HasDependencies()
+Does your plugin have dependencies on other patches implemented by **CKPE**?
 ``` cpp
 __declspec(dllexport)  
-bool __stdcall CKPEPlugin_HasCanRuntimeDisabled()
+bool __stdcall CKPEPlugin_HasDependencies()
 {
     return false;
 }
 ```
 
-## CKPEPlugin_HasCanRuntimeDisabled()
-At the moment, the platform is not supported, it is left for the future if a user interface is implemented for this.  
-This may not be implemented at all, as it requires restoring modified sections of the code to the original ones, which is not always possible to safely perform.
+## CKPEPlugin_GetDependencies()
+This function is called if the `CKPEPlugin_HasDependencies()` function has returned `true`. You need to specify the exact names of the patches, you can find them in `CreationKitPlatformExtended.log`. This file is created every time **CKPE** is launched.
+> [!CAUTION]
+> `Array<>` and `String` built-in **CKPE** classes, based on `std::vector<>` and `std::basic_string<>`, but with `std::allocator` is used from **CKPE**, if you have not link `VoltekLib.MemoryManager.lib` library, it will result in an error.
 ``` cpp
 __declspec(dllexport)  
-bool __stdcall CKPEPlugin_HasCanRuntimeDisabled()
+void __stdcall CKPEPlugin_GetDependencies(Array<String>* DependList)
 {
-    return false;
+    // For example:
+    //*DependList = { "Console" };
+}
+```
+
+## CKPEPlugin_GetVersion()
+This function is called by **CKPE** whenever need to know the version of your plugin.
+> [!CAUTION]
+> You must copy the provided **CKPE** to the buffer, otherwise it will not work.
+``` cpp
+__declspec(dllexport)  
+bool __stdcall CKPEPlugin_GetVersion(char* szBuffer, uint32_t u32Size)
+{
+    // Copying a string to the CKPE buffer
+    return !strncpy_s(szBuffer, u32Size, szPluginVersion, ARRAYSIZE(szPluginVersion));
+}
+```
+
+## CKPEPlugin_Query()
+If your plugin has satisfied some conditions **CKPE**, it wants to make sure which version of **CK** and **CKPE** your plugin is intended for.
+> [!TIP]
+> `lpcstrPlatformRuntimeVersion` contain the version in format: `%u.%u.%u.%u`. Example: `0.5.0.203`. If you are using **CKPE** assets, it is important for you to check it.  
+
+> [!CAUTION]
+> Unlike **CKPE** patches, you must specify exactly the version or version range supported by your plugin, and this applies to the game.
+``` cpp
+__declspec(dllexport)  
+bool __stdcall CKPEPlugin_Query(EDITOR_EXECUTABLE_TYPE eEditorCurrentVersion, const char* lpcstrPlatformRuntimeVersion)
+{
+    // This plugin supports skyrim editor 1.6.1130.
+    return eEditorCurrentVersion == EDITOR_EXECUTABLE_TYPE::EDITOR_SKYRIM_SE_1_6_1130;
+}
+```
+
+## CKPEPlugin_Init()
+**CKPE** gives you its approval through this function, you can change the code, and you are provided with the **CKPE** interface.  
+> [!CAUTION]
+> You should compare your version of the version **Plugin API** with **CKPE**. This will help you understand which interfaces are available to you. It is your plugin that should say `no`, give an error. It is not necessary to kill the process, **CKPE** will continue to work without your plugin.
+
+> [!CAUTION]
+> `Data->Log->Instance = Data->Log` it is also mandatory that the `_MESSAGE()`, `_ERROR()` and etc functions work.
+``` cpp
+__declspec(dllexport)  
+bool __stdcall CKPEPlugin_Init(void* lpData)
+{
+    // This introduction is mandatory, it is more important here what is useful to use.
+    auto Data = (CKPEPlugin_StructData*)lpData;
+    
+    // Checking the API version
+    if (Data->Version != PLUGINAPI_CURRENT_VERSION)
+    {
+        char* szMessage = new char[1024];
+        sprintf_s(szMessage, 1024,
+            "FileName: %s\n"
+            "This plugin \"%s\" ver. \"%s\" was built in an excellent version of the API plugin.\n"
+            "The plugin cannot be started.\n"
+            "Cancel the plugin launch and continue working without it?",
+            PathFindFileNameA(szPluginDllFileName), szPluginName, szPluginVersion);
+
+        if (MessageBoxA(0, szMessage, "Error", MB_YESNO | MB_ICONERROR) == IDNO)
+            TerminateProcess(GetCurrentProcess(), 1);
+       
+        delete[] szMessage;
+        return false;
+    }
+
+    // This is necessary for a number of functions _ERROR, _MESSAGE, etc.
+    Data->Log->Instance = Data->Log;
+    // Calling a custom main function
+    return CKPEPlugin_Main(Data);
 }
 ```
 
