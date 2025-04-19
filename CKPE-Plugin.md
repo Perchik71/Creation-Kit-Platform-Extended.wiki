@@ -180,12 +180,12 @@ bool __stdcall CKPEPlugin_Init(void* lpData)
 }
 ```
 
-## CKPEPlugin_HasCanRuntimeDisabled()
+## CKPEPlugin_Shutdown()
 At the moment, the platform is not supported, it is left for the future if a user interface is implemented for this.  
 This may not be implemented at all, as it requires restoring modified sections of the code to the original ones, which is not always possible to safely perform.
 ``` cpp
 __declspec(dllexport)  
-bool __stdcall CKPEPlugin_HasCanRuntimeDisabled()
+bool __stdcall CKPEPlugin_Shutdown(void* lpData)
 {
     return false;
 }
