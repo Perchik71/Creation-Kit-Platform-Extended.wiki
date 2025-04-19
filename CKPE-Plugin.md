@@ -225,7 +225,7 @@ virtual size_t MemSize(void* block);
 ```
 Returns the size of the allocated memory for the pointer.
 ## Relocator
-
+The class for changing the code.
 ### Rav2Off()
 ``` cpp
 virtual uintptr_t Rav2Off(uintptr_t rav) const;
@@ -350,6 +350,7 @@ virtual void Log(DebugLogMessageLevel level, const wchar_t* fmt, ...);
 ```
 Writes the formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin. The error type is taken into account.
 ## Engine
+The core of **CKPE**.
 ### GetModuleBase()
 ``` cpp
 virtual uintptr_t GetModuleBase() const;
@@ -421,34 +422,42 @@ virtual unsigned char GetTotalPhysicalCores() const noexcept;
 ```
 Returns number physical cores of the processor.
 ## DialogManager
+The dialog manager will allow you to add new dialogs.
 ### HasDialog()
 ``` cpp
 virtual bool HasDialog(const LONG_PTR uid) const;
 ```
+Returns true if exist the dialog in the manager by index (Index in resources **CreationKit.exe**).
 ### AddDialog()
 ``` cpp
 virtual bool AddDialog(const String& json_file, const ULONG_PTR uid);
 ```
+Adds the dialog from a file `.json`.
 ### AddDialogByCode()
 ``` cpp
 virtual bool AddDialogByCode(const String& json_code, const ULONG_PTR uid);
 ```
+Adds the dialog from a text in json format.
 ### GetDialog()
 ``` cpp
 virtual void* GetDialog(const ULONG_PTR uid);
 ```
+Get an index dialog (Index in resources **CreationKit.exe**). Returns a pointer to the **jDialog** object.
 ### Empty()
 ``` cpp
 virtual bool Empty() const;
 ```
+In a normal installation, it is always `true`.
 ### LoadFromFilePackage()
 ``` cpp
 virtual void LoadFromFilePackage(const char* fname);
 ```
+Read the `.pak` file and add dialogs from it.
 ### PackToFilePackage()
 ``` cpp
 virtual void PackToFilePackage(const char* fname, const char* dir);
 ```
+A function for internal needs that packages dialogs in `.pak` file. It is more convenient to use [7-Zip](https://www.7-zip.org/), since `.pak` is `.zip`. A reference to the game [Quake III Arena](https://github.com/id-Software/Quake-III-Arena).
 ## DynamicCast
 ### Dump()
 ``` cpp
@@ -470,19 +479,24 @@ Convert a class to a parent class.
 > [!TIP]
 > Can convert `class TESObjectCELL` to `class TESFullName`.
 ## RegistratorWindow
+The class manager window registration in the **CKPE** system, you can get windows such as `RenderWindow`, `ObjectWindow's` and others.
 ### Has()
 ``` cpp
 virtual bool Has(HWND hWnd) const;
 ```
+Returns whether the **CKPE** is aware of the window.
 ### HasMajor()
 ``` cpp
 virtual bool HasMajor(HWND hWnd) const;	
 ```
+Returns if window is major. Major window such as `RenderWindow`, `ObjectWindow's`.
 ### Get()
 ``` cpp
 virtual HWND Get(uint32_t Id) const;
 ```
+Get a default window by index, number of windows is currently not implemented.
 ### GetMajor()
 ``` cpp
 virtual HWND GetMajor(const char* sName) const;
 ```
+Get a major window by name.
