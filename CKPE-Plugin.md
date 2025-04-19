@@ -450,18 +450,25 @@ virtual void LoadFromFilePackage(const char* fname);
 virtual void PackToFilePackage(const char* fname, const char* dir);
 ```
 ## DynamicCast
-### Has()
+### Dump()
 ``` cpp
-virtual bool Has(const char* FileName) const;
+virtual bool Dump(const char* FileName) const;
 ```
+Writes the **RTTI** info to the file.
 ### Cast()
 ``` cpp
 virtual void* Cast(const void* InPtr, long VfDelta, const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
 ```
+Convert a class to a parent class. Use caches for speed the same type of conversions more objects.  
+> [!TIP]
+> Can convert `class TESObjectCELL` to `class TESFullName`.
 ### CastNoCache()
 ``` cpp
 virtual void* CastNoCache(const void* InPtr, long VfDelta, const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
 ```
+Convert a class to a parent class.  
+> [!TIP]
+> Can convert `class TESObjectCELL` to `class TESFullName`.
 ## RegistratorWindow
 ### Has()
 ``` cpp
