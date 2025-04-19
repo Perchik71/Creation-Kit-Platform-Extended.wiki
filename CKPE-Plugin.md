@@ -283,7 +283,7 @@ virtual void Lock(uintptr_t base, uint64_t size);
 virtual bool IsLock(uintptr_t base, uint64_t size) const;
 ```
 ## Console
-Output of formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in **Log Window**.
+Output of formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in **Log Window**.  
 It is not recommended to use, use the functions instead `_CONSOLE()` or `_CONSOLEVA()`.
 ### InputLog()
 ``` cpp
@@ -296,7 +296,7 @@ virtual void InputLogVa(const char* Format, va_list Va);
 ```
 Output of formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) via [std::va_list](https://en.cppreference.com/w/cpp/utility/variadic/va_list).
 ## DebugLog
-Output of text/formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin.
+Output of text/formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin.  
 It is not recommended to use, use the functions instead `_FATALERROR()`, `_ERROR()`, `_WARNING()`, `_MESSAGE()`, `_DMESSAGE()`.
 ### Message()
 ``` cpp
