@@ -132,6 +132,9 @@ If your plugin has satisfied some conditions **CKPE**, it wants to make sure whi
 
 > [!CAUTION]
 > Unlike **CKPE** patches, you must specify exactly the version or version range supported by your plugin, and this applies to the game.
+
+> [!TIP]
+> You also can use the functions: `IsEditorFallout4()`, `IsEditorSkyrimSpecialEdition()`, `IsEditorStarfield()`.
 ``` cpp
 __declspec(dllexport)  
 bool __stdcall CKPEPlugin_Query(EDITOR_EXECUTABLE_TYPE eEditorCurrentVersion, const char* lpcstrPlatformRuntimeVersion)
@@ -202,4 +205,86 @@ bool __stdcall CKPEPlugin_Main(CKPEPlugin_StructData* Data)
 }
 ```
 
-## CKPE Interfaces
+# CKPE Interfaces
+
+## MemoryManager
+The memory manager itself, if you need to allocate memory.
+### MemAlloc()
+``` cpp
+virtual void* MemAlloc(size_t size, size_t alignment = 0, bool aligned = false, bool zeroed = false);
+```
+Allocates memory of the required size in bytes, can be aligned according to alignment, and zeroed in advance.
+### MemFree()
+``` cpp
+virtual void MemFree(void* block);
+```
+Release the allocated memory.
+### MemSize()
+``` cpp
+virtual size_t MemSize(void* block);
+```
+Returns the size of the allocated memory for the pointer.
+## Relocator;
+
+### Rav2Off()
+``` cpp
+virtual uintptr_t Rav2Off(uintptr_t rav) const;
+```
+### Patch()
+``` cpp
+virtual void Patch(uintptr_t rav, uint8_t * bytes, uint32_t size) const;
+virtual void Patch(uintptr_t rav, std::initializer_list<uint8_t> data) const;
+```
+### PatchNop()
+``` cpp
+virtual void PatchNop(uintptr_t rav, uint32_t size) const;
+```
+### PatchJump()
+``` cpp
+virtual void PatchJump(uintptr_t rav_from, uintptr_t rav_to) const;
+```
+### PatchCall()
+``` cpp
+virtual void PatchCall(uintptr_t rav_from, uintptr_t rav_to) const;
+```
+### PatchMovFromRax()
+``` cpp
+virtual void PatchMovFromRax(uintptr_t rav_from, uintptr_t rav_to) const;
+```
+### DetourJump()
+``` cpp
+virtual bool DetourJump(uintptr_t rav, uintptr_t function) const;
+template<class T> bool DetourJump(uintptr_t rav, T function) const;
+```
+### DetourCall()
+``` cpp
+virtual bool DetourCall(uintptr_t rav, uintptr_t function) const;
+template<class T> bool DetourCall(uintptr_t rav, T function) const;
+```
+### DetourFunction()
+``` cpp
+virtual uintptr_t DetourFunction(uintptr_t rav, uintptr_t function) const;
+```
+### DetourFunctionClass()
+``` cpp
+template<class T> uintptr_t DetourFunctionClass(uintptr_t rav, T function) const
+```
+### Unlock()
+``` cpp
+virtual void Unlock();
+virtual void Unlock(uintptr_t base, uint64_t size);
+```
+### Lock()
+``` cpp
+virtual void Lock(uintptr_t base, uint64_t size);
+```
+### IsLock()
+``` cpp
+virtual bool IsLock(uintptr_t base, uint64_t size) const;
+```
+## Console;
+## Log;
+## Engine;
+## DialogManager;
+## DynamicCast;
+## RegistratorWindow;
