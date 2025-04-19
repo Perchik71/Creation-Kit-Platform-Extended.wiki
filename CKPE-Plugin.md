@@ -128,7 +128,7 @@ bool __stdcall CKPEPlugin_GetVersion(char* szBuffer, uint32_t u32Size)
 ## CKPEPlugin_Query()
 If your plugin has satisfied some conditions **CKPE**, it wants to make sure which version of **CK** and **CKPE** your plugin is intended for.
 > [!TIP]
-> `lpcstrPlatformRuntimeVersion` contain the version in format: `%u.%u.%u.%u`. Example: `0.5.0.203`. If you are using **CKPE** assets, it is important for you to check it.  
+> `lpcstrPlatformRuntimeVersion` contain the version in format: `%u.%u.%u.%u`. Example: `0.5.0.203`. If you are using **CKPE** assets, it is important for you to check it. You also can use the `CheckRuntimePlatformVersion()` function.
 
 > [!CAUTION]
 > Unlike **CKPE** patches, you must specify exactly the version or version range supported by your plugin, and this applies to the game.
@@ -224,7 +224,7 @@ Release the allocated memory.
 virtual size_t MemSize(void* block);
 ```
 Returns the size of the allocated memory for the pointer.
-## Relocator;
+## Relocator
 
 ### Rav2Off()
 ``` cpp
@@ -282,9 +282,80 @@ virtual void Lock(uintptr_t base, uint64_t size);
 ``` cpp
 virtual bool IsLock(uintptr_t base, uint64_t size) const;
 ```
-## Console;
-## Log;
-## Engine;
-## DialogManager;
-## DynamicCast;
-## RegistratorWindow;
+## Console
+Output of formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in **Log Window**.
+It is not recommended to use, use the functions instead `_CONSOLE()` or `_CONSOLEVA()`.
+### InputLog()
+``` cpp
+virtual void InputLog(const char* Format, ...);
+```
+Output of formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf).
+### InputLogVa()
+``` cpp
+virtual void InputLogVa(const char* Format, va_list Va);
+```
+Output of formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) via [std::va_list](https://en.cppreference.com/w/cpp/utility/variadic/va_list).
+## DebugLog
+Output of text/formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin.
+It is not recommended to use, use the functions instead `_FATALERROR()`, `_ERROR()`, `_WARNING()`, `_MESSAGE()`, `_DMESSAGE()`.
+### Message()
+``` cpp
+virtual void Message(const char* message, bool newLine = true);
+virtual void Message(const wchar_t* message, bool newLine = true);
+```
+### FormattedMessage()
+``` cpp
+virtual void FormattedMessage(const char* fmt, ...);
+virtual void FormattedMessage(const wchar_t* fmt, ...);
+```
+### FormattedMessageVa()
+``` cpp
+virtual void FormattedMessageVa(const char* fmt, va_list args);
+virtual void FormattedMessageVa(const wchar_t* fmt, va_list args);
+```
+### LogVa()
+``` cpp
+virtual void LogVa(DebugLogMessageLevel level, const char* fmt, va_list args);
+virtual void LogVa(DebugLogMessageLevel level, const wchar_t* fmt, va_list args);
+```
+### Log()
+``` cpp
+virtual void Log(DebugLogMessageLevel level, const char* fmt, ...);
+virtual void Log(DebugLogMessageLevel level, const wchar_t* fmt, ...);
+```
+## Engine
+virtual uintptr_t GetModuleBase() const;
+virtual uint64_t GetModuleSize() const;
+virtual EDITOR_EXECUTABLE_TYPE GetEditorVersion() const;
+virtual bool HasAVX2() const;
+virtual bool HasSSE41() const;
+virtual bool HasCommandRun() const;
+// Indexes: SECTION_TEXT, SECTION_DATA_READONLY, SECTION_DATA
+virtual Section GetSection(uint32_t nIndex) const;
+virtual OsVersion GetSystemVersion() const;
+virtual bool HasPatch(const char* lpstrName) const;
+virtual bool HasPlugin(const char* lpstrName) const;
+virtual bool HasHyperThreads() const noexcept;
+virtual unsigned char GetTotalThreadsProcessor() const noexcept;
+virtual unsigned char GetTotalLogicalCores() const noexcept;
+virtual unsigned char GetTotalPhysicalCores() const noexcept;
+## DialogManager
+virtual bool HasDialog(const LONG_PTR uid) const;
+virtual bool AddDialog(const String& json_file, const ULONG_PTR uid);
+virtual bool AddDialogByCode(const String& json_code, const ULONG_PTR uid);
+virtual void* GetDialog(const ULONG_PTR uid);
+virtual bool Empty() const;
+
+virtual void LoadFromFilePackage(const char* fname);
+virtual void PackToFilePackage(const char* fname, const char* dir);
+## DynamicCast
+virtual bool Dump(const char* FileName) const;
+virtual void* Cast(const void* InPtr, long VfDelta,
+	const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
+virtual void* CastNoCache(const void* InPtr, long VfDelta,
+	const char* lpstrFromType, const char* lpstrTargetType, bool isReference = false);
+## RegistratorWindow
+virtual bool Has(HWND hWnd) const;
+virtual bool HasMajor(HWND hWnd) const;	
+virtual HWND Get(uint32_t Id) const;
+virtual HWND GetMajor(const char* sName) const;
