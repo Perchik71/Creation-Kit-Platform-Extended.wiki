@@ -277,7 +277,7 @@ It cannot be used in an area where the `Unlock()` function has been applied.
 ``` cpp
 virtual uintptr_t DetourFunction(uintptr_t rav, uintptr_t function) const;
 ```
-The same as `DetourJump()`, but returns the address of the original function with the jump offset.
+The same as `DetourJump()`, but returns the address of the original function with the jump offset. 
 > [!CAUTION]
 > The instruction/Instructions must be `5 bytes`, if you do not follow this, it will lead to the offset falling into the remainder of some instruction and will not be recognized by the processor as it should.
 ### DetourFunctionClass()
@@ -324,83 +324,102 @@ It is not recommended to use, use the functions instead `_FATALERROR()`, `_ERROR
 virtual void Message(const char* message, bool newLine = true);
 virtual void Message(const wchar_t* message, bool newLine = true);
 ```
+Writes the text in file `.log` this plugin.  
 ### FormattedMessage()
 ``` cpp
 virtual void FormattedMessage(const char* fmt, ...);
 virtual void FormattedMessage(const wchar_t* fmt, ...);
 ```
+Writes the formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin.  
 ### FormattedMessageVa()
 ``` cpp
 virtual void FormattedMessageVa(const char* fmt, va_list args);
 virtual void FormattedMessageVa(const wchar_t* fmt, va_list args);
 ```
+Writes the formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin via [std::va_list](https://en.cppreference.com/w/cpp/utility/variadic/va_list).
 ### LogVa()
 ``` cpp
 virtual void LogVa(DebugLogMessageLevel level, const char* fmt, va_list args);
 virtual void LogVa(DebugLogMessageLevel level, const wchar_t* fmt, va_list args);
 ```
+Writes the formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin via [std::va_list](https://en.cppreference.com/w/cpp/utility/variadic/va_list). The error type is taken into account.
 ### Log()
 ``` cpp
 virtual void Log(DebugLogMessageLevel level, const char* fmt, ...);
 virtual void Log(DebugLogMessageLevel level, const wchar_t* fmt, ...);
 ```
+Writes the formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in file `.log` this plugin. The error type is taken into account.
 ## Engine
 ### GetModuleBase()
 ``` cpp
 virtual uintptr_t GetModuleBase() const;
 ```
+Returns start address memory `CreationKit.exe`.
 ### GetModuleSize()
 ``` cpp
 virtual uint64_t GetModuleSize() const;
 ```
+Returns size address memory for `CreationKit.exe`.
 ### GetEditorVersion()
 ``` cpp
 virtual EDITOR_EXECUTABLE_TYPE GetEditorVersion() const;
 ```
+Returns index of the editor version.
 ### HasAVX2()
 ``` cpp
 virtual bool HasAVX2() const;
 ```
+Returns if the processor supports the instructions **AVX2**.
 ### HasSSE41()
 ``` cpp
 virtual bool HasSSE41() const;
 ```
+Returns if the processor supports the instructions **SSE4_1**.
 ### HasCommandRun()
 ``` cpp
 virtual bool HasCommandRun() const;
 ```
+Returns if **CK** launched via **CLI**.
 ### GetSection()
 ``` cpp
 virtual Section GetSection(uint32_t nIndex) const;
 ```
+Returns region `.text`, `.data`, `.rdata` sections. Look at `SECTION_TEXT`,` SECTION_DATA_READONLY`, `SECTION_DATA`.
 ### GetSystemVersion()
 ``` cpp
 virtual OsVersion GetSystemVersion() const;
 ```
+Returns OS version.
 ### HasPatch()
 ``` cpp
 virtual bool HasPatch(const char* lpstrName) const;
 ```
+Returns whether the patch is installed by name.
 ### HasPlugin()
 ``` cpp
 virtual bool HasPlugin(const char* lpstrName) const;
 ```
+Returns whether the plugin is installed by name.
 ### HasHyperThreads()
 ``` cpp
 virtual bool HasHyperThreads() const noexcept;
 ```
+Returns if the processor supports **Hyper Threads**.
 ### GetTotalThreadsProcessor()
 ``` cpp
 virtual unsigned char GetTotalThreadsProcessor() const noexcept;
 ```
+Returns number threads of the processor.
 ### GetTotalLogicalCores()
 ``` cpp
 virtual unsigned char GetTotalLogicalCores() const noexcept;
 ```
+Returns number logical cores of the processor.
 ### GetTotalPhysicalCores()
 ``` cpp
 virtual unsigned char GetTotalPhysicalCores() const noexcept;
 ```
+Returns number physical cores of the processor.
 ## DialogManager
 ### HasDialog()
 ``` cpp
