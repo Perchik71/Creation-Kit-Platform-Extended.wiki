@@ -205,6 +205,56 @@ bool __stdcall CKPEPlugin_Main(CKPEPlugin_StructData* Data)
 }
 ```
 
+# Create Menu
+
+> [!NOTE] 
+> You cannot create a menu for a plugin in **Starfield**. The platform does not support this.
+
+Add this to the function where you got the **CKPE** context. For example this article `CKPEPlugin_Main()`.
+``` cpp
+// Create menu plugin
+if (!CKPEPlugin_CreateSubMenu(Data))
+    _ERROR("The platform's reserve has been completely used up. And you can't create a menu anymore.");
+```
+
+The function itself, you shouldn't have any problems with `CKPEPlugin_MenuItemHandler()`, it's just a handler for the user's message.
+``` cpp
+bool __stdcall CKPEPlugin_CreateSubMenu(CKPEPlugin_StructData* Data)
+{
+    if (Data->MenuYourEndId == Data->MenuYourStartId)
+        // The platform's reserve has been completely used up
+        return false;
+
+    ////////////////////////////////////
+    // Creating a menu for this plugin
+    ////////////////////////////////////
+
+    // The name of the menu item itself.
+    strcpy_s(Data->szSubMenuName, "My First Plugin");
+
+    // Plug-in have only 5 free indexes (reserved)
+    auto Menu = CreateMenu();
+    _ASSERTMSG(Menu, "Failed to create plug-in submenu");
+    
+    // You should only use "AppendMenuItem" or "AppendMenuSeperator" function to create a menu with a function binding.
+    // It is technically connected to communicate with the platform.
+
+    // The platform and CK itself is an ANSI project, so unicode should not be used.
+
+    _ASSERT(AppendMenuItem(Menu, Data->MenuYourStartId + 0, "Menu Item 1", CKPEPlugin_MenuItemHandler));
+    _ASSERT(AppendMenuItem(Menu, Data->MenuYourStartId + 1, "Menu Item 2", CKPEPlugin_MenuItemHandler));
+    _ASSERT(AppendMenuSeperator(Menu, Data->MenuYourStartId + 2));     // Yes, the separator also has its own id, 
+                                                                       // otherwise it will not be drawn
+    _ASSERT(AppendMenuItem(Menu, Data->MenuYourStartId + 3, "Menu Item 3", CKPEPlugin_MenuItemHandler));
+    _ASSERT(AppendMenuItem(Menu, Data->MenuYourStartId + 4, "Menu Item 4", CKPEPlugin_MenuItemHandler));
+
+    // Send menu for CKPE
+    *Data->SubMenu = Menu;
+
+    return true;
+}
+```
+
 # CKPE Interfaces
 
 ## MemoryManager
@@ -459,6 +509,7 @@ virtual void PackToFilePackage(const char* fname, const char* dir);
 ```
 A function for internal needs that packages dialogs in `.pak` file. It is more convenient to use [7-Zip](https://www.7-zip.org/), since `.pak` is `.zip`. A reference to the game [Quake III Arena](https://github.com/id-Software/Quake-III-Arena).
 ## DynamicCast
+Dynamic conversion objects classes using **RTTI**. **NiRTTI** no supported.
 ### Dump()
 ``` cpp
 virtual bool Dump(const char* FileName) const;
