@@ -385,7 +385,7 @@ Returns if **CK** launched via **CLI**.
 ``` cpp
 virtual Section GetSection(uint32_t nIndex) const;
 ```
-Returns region `.text`, `.data`, `.rdata` sections. Look at `SECTION_TEXT`,` SECTION_DATA_READONLY`, `SECTION_DATA`.
+Returns region `.text`, `.data`, `.rdata` sections. Look at `SECTION_TEXT`, `SECTION_DATA_READONLY`, `SECTION_DATA`.
 ### GetSystemVersion()
 ``` cpp
 virtual OsVersion GetSystemVersion() const;
