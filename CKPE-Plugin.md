@@ -230,58 +230,79 @@ Returns the size of the allocated memory for the pointer.
 ``` cpp
 virtual uintptr_t Rav2Off(uintptr_t rav) const;
 ```
+Return a valid address in memory by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address).
 ### Patch()
 ``` cpp
 virtual void Patch(uintptr_t rav, uint8_t * bytes, uint32_t size) const;
 virtual void Patch(uintptr_t rav, std::initializer_list<uint8_t> data) const;
 ```
+Replace the specified memory area with something else by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address).  
+`Unlock()` and `Lock()` can be speed-efficient if multiple `Patch()` calls are required.
 ### PatchNop()
 ``` cpp
 virtual void PatchNop(uintptr_t rav, uint32_t size) const;
 ```
+Replace the specified memory area on `NOP` by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address).  
+`Unlock()` and `Lock()` can be speed-efficient if multiple `PatchNop()` calls are required.
 ### PatchJump()
 ``` cpp
 virtual void PatchJump(uintptr_t rav_from, uintptr_t rav_to) const;
 ```
+Sets up a jump `JMP` from address memory one to another by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address).
 ### PatchCall()
 ``` cpp
 virtual void PatchCall(uintptr_t rav_from, uintptr_t rav_to) const;
 ```
+Sets up a jump `CALL` from address memory one to another by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address).
 ### PatchMovFromRax()
 ``` cpp
 virtual void PatchMovFromRax(uintptr_t rav_from, uintptr_t rav_to) const;
 ```
+In the specified memory address, writes `mov rax, rav_to` by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address).
 ### DetourJump()
 ``` cpp
 virtual bool DetourJump(uintptr_t rav, uintptr_t function) const;
 template<class T> bool DetourJump(uintptr_t rav, T function) const;
 ```
+Sets up a jump `JMP` from address memory one to another, over a trampoline by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address). 
+It cannot be used in an area where the `Unlock()` function has been applied.
 ### DetourCall()
 ``` cpp
 virtual bool DetourCall(uintptr_t rav, uintptr_t function) const;
 template<class T> bool DetourCall(uintptr_t rav, T function) const;
 ```
+Sets up a jump `CALL` from address memory one to another, over a trampoline by [RVA offsets](https://stackoverflow.com/questions/2170843/va-virtual-address-rva-relative-virtual-address).
+It cannot be used in an area where the `Unlock()` function has been applied.
 ### DetourFunction()
 ``` cpp
 virtual uintptr_t DetourFunction(uintptr_t rav, uintptr_t function) const;
 ```
+The same as `DetourJump()`, but returns the address of the original function with the jump offset.
+> [!CAUTION]
+> The instruction/Instructions must be `5 bytes`, if you do not follow this, it will lead to the offset falling into the remainder of some instruction and will not be recognized by the processor as it should.
 ### DetourFunctionClass()
 ``` cpp
 template<class T> uintptr_t DetourFunctionClass(uintptr_t rav, T function) const
 ```
+Same `DetourFunction()`. But convenient because of the template.
 ### Unlock()
 ``` cpp
 virtual void Unlock();
 virtual void Unlock(uintptr_t base, uint64_t size);
 ```
+Removes write protection from the specified memory area.
+> [!CAUTION]
+> You should definitely restore this by calling the `Lock()` function.
 ### Lock()
 ``` cpp
 virtual void Lock(uintptr_t base, uint64_t size);
 ```
+Restore write protection for the specified memory area.
 ### IsLock()
 ``` cpp
 virtual bool IsLock(uintptr_t base, uint64_t size) const;
 ```
+Returns if write protection is installed in the specified memory area.
 ## Console
 Output of formatted text according to the C98 specification, see [std::printf()](https://en.cppreference.com/w/cpp/io/c/fprintf) in **Log Window**.  
 It is not recommended to use, use the functions instead `_CONSOLE()` or `_CONSOLEVA()`.
