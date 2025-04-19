@@ -140,3 +140,4 @@ This project welcomes contributions and suggestions. Contributions require you t
 Thanks to [Nukem9](https://github.com/Nukem9) for [SSE CKFixes](https://github.com/Nukem9/skyrimse-test) many of his developments and found signatures are used in this project.  
 Thanks to [adzm](https://github.com/adzm) for [custom menu](https://github.com/adzm/win32-custom-menubar-aero-theme) what I have long wanted to do myself.  
 Thanks to [yak3d](https://github.com/yak3d) for contribution and development of workflow.  
+Thanks to [Dio-Kyrie](https://github.com/Dio-Kyrie) (For the design of the readme)  
