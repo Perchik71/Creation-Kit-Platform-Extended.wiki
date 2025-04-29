@@ -74,7 +74,7 @@ The important thing that CKPE adds and fixes:
       <td>1.10.982.3</td>
       <td>Active</td>
       <td>1.14.74.0</td>
-      <td>Inactive</td>
+      <td>Deprecated</td>
     </tr>
     <tr>
       <td>1.6.1130.0</td>
