@@ -82,15 +82,15 @@ The important thing that CKPE adds and fixes:
       <td></td>
       <td></td>
       <td>1.14.78.0</td>
-      <td>Active</td>
+      <td>Inactive</td>
     </tr>
     <tr>
       <td>1.6.1378.1</td>
       <td>Active</td>
       <td></td>
       <td></td>
-      <td></td>
-      <td></td>
+      <td>1.15.216.0</td>
+      <td>Active</td>
     </tr>
   </tbody>
   <tfoot>
