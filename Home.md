@@ -134,7 +134,7 @@ For bug reports and feature requests, please use **GitHub** [issues](https://git
 **CKPE** based on a Windows vulnerability related to fake with winhttp system library, contains export links to the original functions, however, operating system must be on the C drive, under no circumstances should you replace the system file. If you have an antivirus installed, you must specify the folder with the installed **CKPE** as an exception, or add **CKPE** files as a trust files. There is no malicious code here, you can compile it yourself, study the code yourself, take me word for it or leave.  
 
 # Contributing
-This project welcomes contributions and suggestions. Contributions require you to agree to a **GPLv3 license**. For details, visit [CKPE License](https://github.com/Perchik71/Creation-Kit-Platform-Extended?tab=GPL-3.0-1-ov-file#readme).
+This project welcomes contributions and suggestions. Contributions require you to agree to a **LGPLv3 license**. For details, visit [CKPE License](https://github.com/Perchik71/Creation-Kit-Platform-Extended?tab=LGPL-3.0-1-ov-file#readme).
 
 # Credits
 Thanks to [Nukem9](https://github.com/Nukem9) for [SSE CKFixes](https://github.com/Nukem9/skyrimse-test) many of his developments and found signatures are used in this project.  
