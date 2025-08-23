@@ -112,7 +112,8 @@ Marked as <b>deprecated</b>, means that there will be nothing new for these vers
 For hide errors, create a file *`CreationKitPlatformExtendedMessagesBlacklist.txt`*.  
 **IMPORTANT**: Errors should be copied from the mod's Log window and one error is one line. The file must be in **ANSI** encoding.  
 
-*`CreationKitPlatformExtended.ini`* is main file with the settings, be sure to read.  
+*`CreationKitPlatformExtended.ini`* or *`CreationKitPlatformExtended.toml`* is main file with the settings, be sure to read.  
+Also you can launching *`CKPE.Installer.exe`*  
 
 For experienced users, you can exclude patches from the installation, create a file *`CreationKitPlatformExtendedFilter.txt`*.  
 Each new line of patch name, name of patches can be viewed in your log file *`CreationKitPlatformExtended.log`* or *`CreationKitPlatformExtended<Num>.log`*.  
