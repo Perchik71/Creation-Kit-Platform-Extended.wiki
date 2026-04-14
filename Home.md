@@ -57,7 +57,7 @@ The important thing that CKPE adds and fixes:
       <td>Deprecated</td>
       <td>1.10.162.0</td>
       <td>Active</td>
-      <td>1.14.70.0</td>
+      <td>1.14.74.0</td>
       <td>Deprecated</td>
     </tr>
     <tr>
@@ -65,15 +65,15 @@ The important thing that CKPE adds and fixes:
       <td>Active</td>
       <td>1.10.943.1</td>
       <td>Deprecated</td>
-      <td>1.14.74.0</td>
-      <td>Deprecated</td>
+      <td>1.14.78.0</td>
+      <td>Inactive</td>
     </tr>
     <tr>
       <td>1.6.438.0</td>
       <td>Deprecated</td>
       <td>1.10.982.3</td>
       <td>Active</td>
-      <td>1.14.78.0</td>
+      <td>1.15.216.0</td>
       <td>Inactive</td>
     </tr>
     <tr>
@@ -81,7 +81,7 @@ The important thing that CKPE adds and fixes:
       <td>Active</td>
       <td>1.11.137.0</td>
       <td>Active</td>
-      <td>1.15.216.0</td>
+      <td>1.15.222.0</td>
       <td>Inactive</td>
     </tr>
     <tr>
@@ -89,8 +89,8 @@ The important thing that CKPE adds and fixes:
       <td>Active</td>
       <td></td>
       <td></td>
-      <td>1.15.222.0</td>
-      <td>Active</td>
+      <td>1.16.236.0</td>
+      <td>Inactive</td>
     </tr>
   </tbody>
   <tfoot>
